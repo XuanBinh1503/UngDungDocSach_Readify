@@ -1,0 +1,30 @@
+name: readify
+version: 1.0.0+1
+publish_to: 'none'
+description: Readify - Flutter Firebase reading app.
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.6.12
+  firebase_storage: ^12.4.10
+  shared_preferences: ^2.3.3
+  file_picker: ^8.1.7
+  image_picker: ^1.1.2
+  docx_to_text: ^1.0.1
+  syncfusion_flutter_pdf: ^29.1.33
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

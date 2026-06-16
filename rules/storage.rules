@@ -1,0 +1,28 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return verified()
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /book_covers/{fileName} {
+      allow read: if verified();
+      allow write: if isAdmin();
+    }
+
+    match /book_files/{bookId}/{fileName} {
+      allow read: if verified();
+      allow write: if isAdmin();
+    }
+  }
+}

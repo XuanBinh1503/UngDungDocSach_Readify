@@ -1,0 +1,4 @@
+// File này chỉ là mẫu.
+// Khi chạy lệnh `flutterfire configure`, FlutterFire CLI sẽ tự sinh file:
+// lib/firebase_options.dart
+// Không sửa file example này.

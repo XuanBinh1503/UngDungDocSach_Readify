@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "326301647420",
+    "project_id": "readify-73a50",
+    "storage_bucket": "readify-73a50.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:326301647420:android:c8a653137bdbc88f30b939",
+        "android_client_info": {
+          "package_name": "com.example.readify"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_EIKgtOg1Z-aFP8MQJq0oEnXDLYfMjZ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

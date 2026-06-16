@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return verified()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /categories/{categoryId} {
+      allow read: if verified();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /books/{bookId} {
+      allow read: if verified();
+      allow create, update, delete: if isAdmin();
+
+      match /chapters/{chapterId} {
+        allow read: if verified();
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'user';
+
+      // Owner được cập nhật profile của mình nhưng không được tự đổi role.
+      // Admin được quản lý role/xu của các user.
+      // App demo vẫn cho client ghi xu; production nên chuyển nạp/mua sách qua Cloud Functions.
+      allow update: if (isOwner(uid) && request.resource.data.role == resource.data.role)
+        || isAdmin();
+
+      allow delete: if isAdmin();
+
+      match /follows/{bookId} {
+        allow read, create, update, delete: if verified() && isOwner(uid);
+      }
+
+      match /purchases/{bookId} {
+        allow read: if (verified() && isOwner(uid)) || isAdmin();
+        allow create: if verified() && isOwner(uid);
+        allow update, delete: if false;
+      }
+
+      match /coin_transactions/{transactionId} {
+        allow read: if (verified() && isOwner(uid)) || isAdmin();
+        allow create: if (verified() && isOwner(uid)) || isAdmin();
+        allow update, delete: if false;
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow read, create, update, delete: if verified() && isOwner(uid);
+      }
+
+      match /last_reads/{bookId} {
+        allow read, create, update, delete: if verified() && isOwner(uid);
+      }
+    }
+  }
+}
